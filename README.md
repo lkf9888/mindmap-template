@@ -23,7 +23,7 @@ MINDMAP_SESSION_SECRET=任意长随机字符串
 - `functions/api/*` 是 Pages Functions（登录、云同步、分享链接），数据存 R2 存储桶 `mindmap-data`（绑定名 `MAPS_BUCKET`，见 `wrangler.toml`）。
 - 三个密钥在 Cloudflare 控制台 Pages 项目 → Settings → Variables and Secrets 里设置：`MINDMAP_AUTH_EMAIL`、`MINDMAP_AUTH_PASSWORD_SHA256`、`MINDMAP_SESSION_SECRET`。
 - 手动部署：`npm run deploy`（需先 `npx wrangler login`）。
-- 自动部署：在 Cloudflare 控制台把 Pages 项目连接到 GitHub 仓库 `lkf9888/mindmap-template`，构建命令 `npm run build`，输出目录 `dist`，推送 main 即重新部署。
+- 自动部署：Pages 项目已连接 GitHub 仓库 `lkf9888/mindmap-template`（构建命令 `npm run build`，输出目录 `dist`），推送 main 即自动重新部署。
 - 线上地址：https://mindmap-template.pages.dev
 
 ## 当前功能
