@@ -1,7 +1,9 @@
 .DS_Store
 .npm-cache/
-.npm-cache-cloud/
-.vercel/
 node_modules/
-.vercel
+dist/
 .env*
+.dev.vars
+.wrangler/
+.vercel
+.npm-cache-cloud/

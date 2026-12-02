@@ -2,15 +2,29 @@
 
 这是一个思维脑图绘制模板，包含节点创建、删除、拖拽、尺寸调整、文字样式编辑、连线编辑、连接线文字注释、节点备注、撤回、画布缩放和平移、多脑图目录、云同步，以及只读分享链接。
 
-## 打开方式
-
-本项目包含 Vercel API 云同步接口。只看静态界面可以运行 `npm run dev`；需要完整测试登录和云同步时请使用：
+## 本地运行
 
 ```bash
-npm run dev:vercel
+npm run dev      # 构建到 dist/ 并用 wrangler pages dev 起在 http://localhost:5174
+npm run check    # 语法检查
 ```
 
-然后访问 `http://localhost:5174`。
+本地登录需要在项目根目录建 `.dev.vars`（已被 git 忽略，不要提交）：
+
+```
+MINDMAP_AUTH_EMAIL=登录邮箱
+MINDMAP_AUTH_PASSWORD_SHA256=密码的 SHA-256 十六进制
+MINDMAP_SESSION_SECRET=任意长随机字符串
+```
+
+## 部署（Cloudflare Pages）
+
+- 前端是静态文件（`index.html`、`app.js`、`styles.css`），`npm run build` 复制到 `dist/`。
+- `functions/api/*` 是 Pages Functions（登录、云同步、分享链接），数据存 R2 存储桶 `mindmap-data`（绑定名 `MAPS_BUCKET`，见 `wrangler.toml`）。
+- 三个密钥在 Cloudflare 控制台 Pages 项目 → Settings → Variables and Secrets 里设置：`MINDMAP_AUTH_EMAIL`、`MINDMAP_AUTH_PASSWORD_SHA256`、`MINDMAP_SESSION_SECRET`。
+- 手动部署：`npm run deploy`（需先 `npx wrangler login`）。
+- 自动部署：在 Cloudflare 控制台把 Pages 项目连接到 GitHub 仓库 `lkf9888/mindmap-template`，构建命令 `npm run build`，输出目录 `dist`，推送 main 即重新部署。
+- 线上地址：https://mindmap-template.pages.dev
 
 ## 当前功能
 
@@ -24,7 +38,7 @@ npm run dev:vercel
 - 新建连接线默认直线，连接线支持颜色、实线/虚线、直线/曲线/折线、箭头方向和文字注释。
 - 鼠标滚轮缩放，拖动画布平移，工具栏可横向/纵向整理节点。
 - 左侧目录支持创建多个脑图、切换脑图、重命名当前脑图。
-- 登录后数据会先保存在浏览器本地，并同步到 Vercel Blob 私有云存储；换设备登录同一账号会加载云端脑图。
+- 登录后数据会先保存在浏览器本地，并同步到 Cloudflare R2 私有云存储；换设备登录同一账号会加载云端脑图。
 - 每次覆盖云端数据前会保留云端备份，本地仍保留浏览器安全备份。
 - 顶部语言按钮支持简体中文/英文界面切换。
 - 点击“分享只读链接”会复制一个带脑图快照的 URL，别人打开后会直接进入纯画布只读视图，看不到顶部、左侧和右侧编辑模块。

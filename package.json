@@ -2,13 +2,11 @@
   "name": "mindmap-template",
   "version": "1.0.0",
   "private": true,
-  "description": "A simple static mind map drawing website template.",
+  "description": "A mind map drawing website, deployed on Cloudflare Pages (static files + Pages Functions + R2).",
   "scripts": {
-    "dev": "python3 -m http.server ${PORT:-5174}",
-    "dev:vercel": "npx vercel dev --listen 5174",
-    "check": "node --check app.js && node --check api/auth.js && node --check api/maps.js && node --check api/share.js"
-  },
-  "dependencies": {
-    "@vercel/blob": "^2.4.0"
+    "build": "rm -rf dist && mkdir dist && cp index.html app.js styles.css dist/",
+    "dev": "npm run build && npx wrangler pages dev dist --port 5174",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name mindmap-template",
+    "check": "node --check app.js && for f in functions/_lib/*.js functions/api/*.js; do node --input-type=module --check < \"$f\" || exit 1; done"
   }
 }
